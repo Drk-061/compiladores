@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Analizador Lexico</title>
+</head>
+<body>
+    <h1>Analizador Lxico</h1>
+    <form method="POST">
+        <label for="texto">Ingrese el código:</label><br>
+        <textarea name="texto" id="texto">{{ request.form.texto or '' }}</textarea><br><br>
+        <button type="submit">Analizar</button>
+    </form>
+
+    {% if resultado %}
+        <h2>Tokens encontrados</h2>
+        <table border="1">
+            <tr>
+                <th>Token</th>
+                <th>PR</th>
+                <th>Sim</th>
+                <th>Num</th>
+                <th>ID</th>
+            </tr>
+            {% for item in resultado %}
+            <tr>
+                <td>{{ item.token }}</td>
+                <td>{{ item.Reservada }}</td>
+                <td>{{ item.Simbolo }}</td>
+                <td>{{ item.Numero }}</td>
+                <td>{{ item.Identificador }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div class="contador">
+            <h3>Contadores</h3>
+            <ul>
+                <li>Reservadas: {{ contadores.Res }}</li>
+                <li>simbolos: {{ contadores.Sim }}</li>
+                <li>Numeros: {{ contadores.Num }}</li>
+                <li>Identificadores: {{ contadores.Id }}</li>
+                <li>Total Tokens: {{ contadores.Totales }}</li>
+            </ul>
+        </div>
+    {% endif %}
+</body>
+</html>
